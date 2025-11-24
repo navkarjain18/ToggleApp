@@ -32,7 +32,7 @@ fun HomeScreen(onLogout: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Home") },
+                title = { Text("Logout") },
                 actions = {
                     IconButton(onClick = onLogout) {
                         Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = "Logout")
@@ -49,7 +49,7 @@ fun HomeScreen(onLogout: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
-                text = "Settings",
+                text = "Toggle",
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
@@ -57,11 +57,11 @@ fun HomeScreen(onLogout: () -> Unit) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column {
                     ListItem(
-                        headlineContent = { Text("Enable Notifications") },
+                        headlineContent = { Text("Wicket") },
                         leadingContent = {
                             Icon(
                                 Icons.Default.Notifications,
-                                contentDescription = "Enable Notifications",
+                                contentDescription = "Wicket",
                             )
                         },
                         trailingContent = {
@@ -73,11 +73,11 @@ fun HomeScreen(onLogout: () -> Unit) {
                     )
                     HorizontalDivider()
                     ListItem(
-                        headlineContent = { Text("Enable Dark Mode Sounds") },
+                        headlineContent = { Text("Run") },
                         leadingContent = {
                             Icon(
                                 Icons.Default.Notifications,
-                                contentDescription = "Enable Dark Mode Sounds",
+                                contentDescription = "Run",
                             )
                         },
                         trailingContent = {

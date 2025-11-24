@@ -29,7 +29,7 @@ fun LoginScreen(onLoginSuccess: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Welcome Back!",
+                text = "Welcome!",
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.padding(bottom = 32.dp)
             )
@@ -53,7 +53,7 @@ fun LoginScreen(onLoginSuccess: () -> Unit) {
             Spacer(modifier = Modifier.height(24.dp))
             Button(
                 onClick = {
-                    if (username == "user" && password == "password") {
+                    if (username == "shiv001" && password == "Abcd1234") {
                         onLoginSuccess()
                     } else {
                         errorMessage = "Invalid username or password"
