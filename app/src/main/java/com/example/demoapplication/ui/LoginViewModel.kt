@@ -1,22 +1,24 @@
 package com.example.demoapplication.ui
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.demoapplication.data.UserPreferencesRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 data class LoginUiState(
     val isLoading: Boolean = true,
     val isLoggedIn: Boolean = false,
 )
 
-class LoginViewModel(private val userPreferencesRepository: UserPreferencesRepository) : ViewModel() {
+@HiltViewModel
+class LoginViewModel @Inject constructor(private val userPreferencesRepository: UserPreferencesRepository) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
@@ -40,15 +42,5 @@ class LoginViewModel(private val userPreferencesRepository: UserPreferencesRepos
             userPreferencesRepository.setLoggedIn(false)
             _uiState.update { it.copy(isLoggedIn = false) }
         }
-    }
-}
-
-class LoginViewModelFactory(private val userPreferencesRepository: UserPreferencesRepository) : ViewModelProvider.Factory {
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        if (modelClass.isAssignableFrom(LoginViewModel::class.java)) {
-            @Suppress("UNCHECKED_CAST")
-            return LoginViewModel(userPreferencesRepository) as T
-        }
-        throw IllegalArgumentException("Unknown ViewModel class")
     }
 }

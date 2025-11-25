@@ -12,39 +12,35 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.demoapplication.data.UserPreferencesRepository
 import com.example.demoapplication.navigation.Screen
 import com.example.demoapplication.ui.HomeScreen
 import com.example.demoapplication.ui.LoginScreen
 import com.example.demoapplication.ui.LoginViewModel
-import com.example.demoapplication.ui.LoginViewModelFactory
 import com.example.demoapplication.ui.theme.DemoApplicationTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-    private lateinit var userPreferencesRepository: UserPreferencesRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        userPreferencesRepository = UserPreferencesRepository(this)
         setContent {
             DemoApplicationTheme {
-                MyApp(userPreferencesRepository)
+                MyApp()
             }
         }
     }
 }
 
 @Composable
-fun MyApp(userPreferencesRepository: UserPreferencesRepository) {
+fun MyApp() {
     val navController = rememberNavController()
-    val loginViewModel: LoginViewModel = viewModel(
-        factory = LoginViewModelFactory(userPreferencesRepository)
-    )
+    val loginViewModel: LoginViewModel = hiltViewModel()
     val uiState by loginViewModel.uiState.collectAsState()
 
     if (uiState.isLoading) {
