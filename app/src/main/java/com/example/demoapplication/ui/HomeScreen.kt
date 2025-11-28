@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -20,14 +21,17 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.*
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(onLogout: () -> Unit) {
+fun HomeScreen(onLogout: () -> Unit, mainViewModel: MainViewModel) {
     var switch1 by remember { mutableStateOf(false) }
     var switch2 by remember { mutableStateOf(false) }
+    val isConnected by mainViewModel.isConnected.collectAsState()
+    val message by mainViewModel.messages.collectAsState()
 
     Scaffold(
         topBar = {
@@ -88,6 +92,13 @@ fun HomeScreen(onLogout: () -> Unit) {
                         }
                     )
                 }
+            }
+            
+            Text(text = if (isConnected) "Connected" else "Disconnected")
+            message?.let { Text(text = "Received: $it") }
+
+            Button(onClick = { mainViewModel.sendMessage("""{"cmd":"CLICK_KEY1"}""") }) {
+                Text("Send Message")
             }
         }
     }

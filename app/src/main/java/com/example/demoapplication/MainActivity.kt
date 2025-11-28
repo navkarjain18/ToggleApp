@@ -3,6 +3,7 @@ package com.example.demoapplication
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
@@ -23,24 +24,26 @@ import com.example.demoapplication.ui.HomeScreen
 import com.example.demoapplication.ui.LoginScreen
 import com.example.demoapplication.ui.LoginViewModel
 import com.example.demoapplication.ui.LoginViewModelFactory
+import com.example.demoapplication.ui.MainViewModel
 import com.example.demoapplication.ui.theme.DemoApplicationTheme
 
 class MainActivity : ComponentActivity() {
     private lateinit var userPreferencesRepository: UserPreferencesRepository
+    private val mainViewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         userPreferencesRepository = UserPreferencesRepository(this)
         setContent {
             DemoApplicationTheme {
-                MyApp(userPreferencesRepository)
+                MyApp(userPreferencesRepository, mainViewModel)
             }
         }
     }
 }
 
 @Composable
-fun MyApp(userPreferencesRepository: UserPreferencesRepository) {
+fun MyApp(userPreferencesRepository: UserPreferencesRepository, mainViewModel: MainViewModel) {
     val navController = rememberNavController()
     val loginViewModel: LoginViewModel = viewModel(
         factory = LoginViewModelFactory(userPreferencesRepository)
@@ -59,7 +62,7 @@ fun MyApp(userPreferencesRepository: UserPreferencesRepository) {
                 LoginScreen(onLoginSuccess = { loginViewModel.login() })
             }
             composable(Screen.Home.route) {
-                HomeScreen(onLogout = { loginViewModel.logout() })
+                HomeScreen(onLogout = { loginViewModel.logout() }, mainViewModel = mainViewModel)
             }
         }
     }
